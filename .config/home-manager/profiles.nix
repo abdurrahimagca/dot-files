@@ -9,6 +9,9 @@
       # Existing Mac GUI/font installs are declared in Brewfile.
       apo.fonts.enable = false;
       apo.ghostty.enable = false;
+      apo.browsers.vivaldi.enable = false;
+      apo.browsers.zen.enable = false;
+      apo.tailscale.enable = false;
       apo.plantuml.enable = false;
       apo.latex.enable = false;
       apo.zellijWeb.enable = true;
@@ -23,6 +26,9 @@
       apo.media.enable = true;
       apo.fonts.enable = true;
       apo.ghostty.enable = true;
+      apo.browsers.vivaldi.enable = true;
+      apo.browsers.zen.enable = true;
+      apo.tailscale.enable = true;
     } ];
   };
   apo-linux-arm = {
@@ -34,6 +40,9 @@
       apo.media.enable = true;
       apo.fonts.enable = true;
       apo.ghostty.enable = true;
+      apo.browsers.vivaldi.enable = true;
+      apo.browsers.zen.enable = true;
+      apo.tailscale.enable = true;
     } ];
   };
 }

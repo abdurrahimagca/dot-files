@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -eu
 failed=0
-for tool in zsh git gh rg fd bat jq fzf zoxide nvim hx tmux zellij lazygit yazi go node npm pnpm python3 uv act hunk mosh glow; do
+for tool in zsh git gh rg fd bat jq fzf zoxide nvim hx tmux zellij lazygit yazi go node npm pnpm python3 uv act hunk mosh glow herdr; do
   resolved=$(whence -p "$tool") || resolved="missing"
   case "$resolved" in
     "${APO_NIX_PROFILE:-$HOME/.nix-profile}/bin/"*|/nix/store/*)

@@ -10,8 +10,8 @@ was about 2.7 GiB before the additional document/media tools.
 
 Packages: zsh, Git, gh, ripgrep, fd, bat, jq, fzf, zoxide, Neovim,
 Helix, tmux, Zellij, lazygit, yazi, Go 1.26, Node 26 (with npm), pnpm,
-Python 3.14, uv, act, Hunk, mosh, and glow. `flake.lock` pins Nixpkgs,
-Home Manager, and the upstream nvm implementation.
+Python 3.14, uv, act, Hunk, mosh, glow, and Herdr. `flake.lock` pins Nixpkgs,
+Home Manager, upstream nvm, and the community Zen Browser flake.
 
 The expanded Mac profile has also passed command-resolution/version checks for
 act, Hunk, mosh, and glow; a Typst-to-PDF-to-text round trip; Pandoc conversion;
@@ -46,7 +46,7 @@ Verify a fresh interactive login shell:
 - `packages.nix`: always-on CLI tools and runtime version families.
 - `package-sets.nix`: selectable documents, media, fonts, PlantUML, and LaTeX.
 - `profiles.nix`: select those groups for each machine.
-- `Brewfile`: macOS Ghostty and font declarations.
+- `Brewfile`: macOS Ghostty, Vivaldi, Zen, fonts, and the existing Homebrew Tailscale CLI/daemon.
 - `home.nix`: Home Manager and shared shell settings.
 - `mac.nix` and `shell/mac-env.zsh`: this Mac's SSD, SDK, and Homebrew fallback paths.
 - `shell/interactive.zsh`: aliases, prompt initialization, local integrations.
@@ -100,8 +100,8 @@ Profiles in `profiles.nix`:
 | Profile | Platform | Default groups |
 |---|---|---|
 | `apo-mac` | Apple Silicon macOS | CLI, documents, media; existing GUI/fonts via Brewfile |
-| `apo-linux` | x86_64 Linux/NixOS | CLI, documents, media, fonts, Ghostty |
-| `apo-linux-arm` | aarch64 Linux/NixOS | CLI, documents, media, fonts, Ghostty |
+| `apo-linux` | x86_64 Linux/NixOS | CLI, documents, media, fonts, Ghostty, Vivaldi, Zen, Tailscale CLI |
+| `apo-linux-arm` | aarch64 Linux/NixOS | CLI, documents, media, fonts, Ghostty, Vivaldi, Zen, Tailscale CLI |
 
 Build/switch scripts auto-select these based on the running OS and architecture.
 Set `APO_PROFILE=profile-name` to select another entry. For another username,
@@ -115,6 +115,9 @@ apo.documents.enable = true; # pandoc, typst, PDF utilities, Tesseract/all langu
 apo.media.enable = true;     # ffmpeg, ImageMagick, SVG/WebP tools, Graphviz
 apo.fonts.enable = true;     # Fira Code, Iosevka, Monaspace, JetBrains/Symbols Nerd Fonts
 apo.ghostty.enable = true;   # Nixpkgs application, Linux only
+apo.browsers.vivaldi.enable = true; # Nixpkgs, Linux only
+apo.browsers.zen.enable = true;     # pinned community flake, Linux only
+apo.tailscale.enable = true;        # Linux CLI; system daemon configured separately
 apo.plantuml.enable = false; # optional, requires Java
 apo.latex.enable = false;    # optional, small TeX Live distribution
 ```
@@ -129,9 +132,35 @@ The Brewfile declares current app/font choices; unlike `flake.lock`, it does not
 pin their versions. Mac fonts can alternatively be selected through
 `apo.fonts.enable`; avoid enabling duplicate Homebrew and Nix copies.
 
+Herdr is provided by Nixpkgs on macOS and Linux. Its configuration, sessions,
+sockets, and existing running server are left alone. The config already tracked
+at `~/.config/herdr/config.toml` stays separate from generated Home Manager files.
+
+Vivaldi comes from Nixpkgs; Zen comes from the pinned
+[youwen5/zen-browser-flake](https://github.com/youwen5/zen-browser-flake), which
+packages upstream browser binaries for Linux. Browser profiles, passwords,
+cookies, and sync state are not included in these declarations. Mac browsers
+remain their existing native apps, with installation choices recorded in Brewfile.
+
+Tailscale on this Mac remains the existing Homebrew CLI/daemon (`brew "tailscale"`),
+now declared in Brewfile. The standalone `tailscale-app` cask is a different
+variant; do not install both as part of this setup. On Linux, the Home Manager
+flag installs the CLI only. For NixOS, import `nixosModules.tailscale` at system
+level to enable the daemon, then authenticate that machine separately. On other
+Linux distributions, provision the system daemon using that distribution's
+Tailscale installation instructions. No authentication keys, VPN state, subnet
+routes, exit-node settings, or Tailscale SSH settings are declared here.
+
 For NixOS, import the flake's `homeManagerModules.default` into your Home Manager
 user configuration, set `home.username` / `home.homeDirectory`, and choose the
 same switches above. This is a user configuration, not a complete NixOS OS image.
+Vivaldi requires a narrowly scoped unfree allowance, already set in the standalone
+profiles. With NixOS `home-manager.useGlobalPkgs = true`, set this at system level:
+
+```nix
+nixpkgs.config.allowUnfreePredicate = package: lib.getName package == "vivaldi";
+```
+
 If using nvm's downloaded Linux Node binaries, also import the optional system
 module `nixosModules.nvm-compat` in your NixOS configuration. It enables `nix-ld`
 for their non-Nix dynamic loader. Alternatively use Nix-provided Node versions
