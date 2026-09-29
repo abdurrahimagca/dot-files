@@ -1,14 +1,22 @@
 # dotfiles
 
-Bare git repo at `~/.dotfiles`, work-tree is `$HOME`. Files stay where they
-live — there is no separate copy to edit. You edit `~/.zshrc`, you commit
-`~/.zshrc`.
+Bare git repo at `~/.dotfiles`, work-tree is `$HOME`.
+
+The Nix terminal setup lives in `~/.config/home-manager/`. Its `flake.lock` pins
+package versions. Edit shell settings there, then run
+`~/.config/home-manager/scripts/switch.sh`. Do not edit or commit the generated
+`~/.zshrc`, `~/.zshenv`, or `~/.zprofile` directly.
+
+Git, Ghostty, Neovim, and Helix configs remain editable at their usual paths;
+they link to sources under `~/.config/home-manager/config/`. Stage those source
+files. Edit Zellij's source at `~/.config/home-manager/config/zellij.kdl` and
+apply again. Other tracked configs stay at their original locations.
 
 ## Daily use
 
 ```sh
 dots                      # status (only tracked files, never all of $HOME)
-dota ~/.zshrc             # stage
+dota ~/.config/home-manager # stage Nix config and editable sources
 dotc "add fzf keybinds"   # commit
 dotp                      # push
 dotl                      # last 20 commits
@@ -31,15 +39,17 @@ alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 dot config status.showUntrackedFiles no
 dot config core.excludesFile "$HOME/.dotfiles-ignore"
 dot checkout main          # will refuse if it would clobber existing files
+# After installing Nix, on the configured Apple Silicon Mac profile:
+~/.config/home-manager/scripts/switch.sh
 ```
 
 If checkout complains about existing files, move them aside and retry.
 
 ## Secrets
 
-Never committed. They go in `~/.zshrc.local`, which `.dotfiles-ignore`
-excludes. `.zshrc` sources it if present. On a new machine, recreate that file
-by hand.
+Never committed. They go in `~/.zshrc.local` or `~/.config/zsh/private.zsh`,
+both excluded by `.dotfiles-ignore` and sourced at runtime. On a new machine,
+recreate these local files separately. They are not copied into the Nix store.
 
 `~/.dotfiles-ignore` also blocks `.ssh/`, `.aws/`, `.gnupg/`, `*.pem`,
 `*_history`, `node_modules/` and similar.

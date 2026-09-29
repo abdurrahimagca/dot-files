@@ -35,6 +35,21 @@ node_modules/
 
 # machine-local secrets
 .zshrc.local
+.config/zsh/private.zsh
+*.pre-nix-*
+.config/home-manager/result
+
+# Home Manager outputs; editable sources live in .config/home-manager/.
+/.zshrc
+/.zshenv
+/.zprofile
+/.gitconfig
+/.zsh/aphrodite.zsh-theme
+/.config/nvim
+/.config/helix
+/.config/ghostty/config
+/.config/zellij/config.kdl
+/.config/nix/nix.conf
 
 # herdr: runtime state, not config (6MB of logs/sockets)
 .config/herdr/*
