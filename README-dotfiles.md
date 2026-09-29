@@ -7,9 +7,11 @@ package versions. Edit shell settings there, then run
 `~/.config/home-manager/scripts/switch.sh`. Do not edit or commit the generated
 `~/.zshrc`, `~/.zshenv`, or `~/.zprofile` directly.
 
-Git, Ghostty, Neovim, and Helix configs remain editable at their usual paths;
+Git, Neovim, and Helix configs remain editable at their usual paths;
 they link to sources under `~/.config/home-manager/config/`. Stage those source
-files. Edit Zellij's source at `~/.config/home-manager/config/zellij.kdl` and
+files. Ghostty loads editable preferences from
+`~/.config/home-manager/config/ghostty.conf` and `ghostty-macos.conf`.
+Edit Zellij's source at `~/.config/home-manager/config/zellij.kdl` and
 apply again. Other tracked configs stay at their original locations.
 
 ## Daily use

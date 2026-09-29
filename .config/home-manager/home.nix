@@ -3,8 +3,15 @@ let
   # Keep editor configs writable, including Neovim's lazy-lock.json.
   sourceRoot = "${config.home.homeDirectory}/.config/home-manager";
   editable = path: config.lib.file.mkOutOfStoreSymlink "${sourceRoot}/${path}";
+  zellijSource = builtins.readFile ./config/zellij.kdl;
+  zellijConfig = if config.apo.zellijWeb.enable then zellijSource else
+    lib.replaceStrings [ "web_server true" "web_sharing \"on\"" ]
+      [ "web_server false" "web_sharing \"off\"" ]
+      (lib.concatStringsSep "\n" (builtins.filter
+        (line: !lib.hasPrefix "web_server_" line)
+        (lib.splitString "\n" zellijSource)));
 in {
-  home.stateVersion = "26.05";
+  home.stateVersion = lib.mkDefault "26.05";
   programs.home-manager.enable = true;
   xdg.enable = true;
   home.packages = import ./packages.nix { inherit pkgs; };
@@ -17,11 +24,16 @@ in {
   home.file.".zsh/aphrodite.zsh-theme".source = ./config/aphrodite.zsh-theme;
   xdg.configFile."nvim".source = editable "config/nvim";
   xdg.configFile."helix".source = editable "config/helix";
-  xdg.configFile."ghostty/config".source = editable "config/ghostty.conf";
+  xdg.configFile."ghostty/config".text = ''
+    config-file = ${sourceRoot}/config/ghostty.conf
+    command = ${config.home.profileDirectory}/bin/zsh -l
+  '' + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+    config-file = ${sourceRoot}/config/ghostty-macos.conf
+  '';
   # Certificate files stay in the existing local certs directory.
   xdg.configFile."zellij/config.kdl".text =
     lib.replaceStrings [ "@HOME@" ] [ config.home.homeDirectory ]
-      (builtins.readFile ./config/zellij.kdl);
+      zellijConfig;
 
   programs.zsh = {
     enable = true;
@@ -39,11 +51,13 @@ in {
       share = true;
     };
     setOptions = [ "HIST_FIND_NO_DUPS" "HIST_REDUCE_BLANKS" "INC_APPEND_HISTORY" "NO_HASH_DIRS" "PROMPT_SUBST" ];
-    envExtra = builtins.readFile ./shell/env.zsh;
+    envExtra = ''
+      export APO_NIX_PROFILE="${config.home.profileDirectory}"
+    '' + builtins.readFile ./shell/env.zsh;
     profileExtra = ''
       # macOS path_helper runs before this file; restore Nix's precedence.
       typeset -U path
-      path=("$HOME/.nix-profile/bin" $path)
+      path=("${config.home.profileDirectory}/bin" $path)
     '';
     initContent = lib.mkMerge [
       (lib.mkOrder 550 ''

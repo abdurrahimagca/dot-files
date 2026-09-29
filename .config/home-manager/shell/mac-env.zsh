@@ -24,4 +24,4 @@ if [[ -d /Volumes/ssd ]]; then
     /Volumes/ssd/dev/flutter/bin "$PNPM_HOME"
     "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" "$ANDROID_HOME/tools")
 fi
-path=("$HOME/.nix-profile/bin" "$HOME/.local/bin" $path)
+path=("${APO_NIX_PROFILE:-$HOME/.nix-profile}/bin" "$HOME/.local/bin" $path)

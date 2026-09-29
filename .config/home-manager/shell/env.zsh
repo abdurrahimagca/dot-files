@@ -5,6 +5,6 @@ if [[ -z ${NIX_PROFILES:-} && -r /nix/var/nix/profiles/default/etc/profile.d/nix
 fi
 [[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 typeset -U path
-path=("$HOME/.nix-profile/bin" /nix/var/nix/profiles/default/bin
+path=("${APO_NIX_PROFILE:-$HOME/.nix-profile}/bin" /nix/var/nix/profiles/default/bin
   "$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/go/bin" $path)
 export PATH

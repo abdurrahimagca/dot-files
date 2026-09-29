@@ -1,0 +1,8 @@
+# Optional macOS GUI/font provisioning. CLI tools are managed by Nix.
+# brew bundle --file="$HOME/.config/home-manager/Brewfile"
+cask "ghostty"
+cask "font-fira-code"
+cask "font-iosevka"
+cask "font-jetbrains-mono-nerd-font"
+cask "font-monaspace"
+cask "font-symbols-only-nerd-font"

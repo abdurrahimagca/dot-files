@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 config_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+. "$config_dir/scripts/profile.sh"
 build_dir="$HOME/.local/state/nix-migration"
 mkdir -p "$build_dir"
 if ! command -v nix >/dev/null 2>&1; then
@@ -17,5 +18,5 @@ else
   exit 1
 fi
 exec "$nix_bin" --extra-experimental-features 'nix-command flakes' build \
-  "path:$config_dir#homeConfigurations.apo-mac.activationPackage" \
+  "path:$config_dir#homeConfigurations.$APO_PROFILE.activationPackage" \
   --out-link "$build_dir/result" "$@"

@@ -25,16 +25,6 @@ alias dotl='dot log --oneline -20'
 alias cc='claude --dangerously-skip-permissions'
 alias cc45='claude --effort max --model claude-opus-4-5-20251101 --dangerously-skip-permissions'
 alias cr=tuicr
-alias nte='cd /Volumes/ssd/obsidian/obsidian/0003_CLI/ && nvim'
-
-# Explicit nvm use remains available, but opening a shell uses Nix's Node.
-if [[ -s "$NVM_DIR/nvm.sh" ]]; then
-  nvm() {
-    unfunction nvm
-    source "$NVM_DIR/nvm.sh" --no-use
-    nvm "$@"
-  }
-fi
 
 [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
 [[ -f "$HOME/.zsh/aphrodite.zsh-theme" ]] && source "$HOME/.zsh/aphrodite.zsh-theme"
@@ -46,5 +36,5 @@ fi
 
 # These first-slice tools always default to Nix after other integrations.
 typeset -U path
-path=("$HOME/.nix-profile/bin" "$HOME/.local/bin" $path)
+path=("${APO_NIX_PROFILE:-$HOME/.nix-profile}/bin" "$HOME/.local/bin" $path)
 export PATH
