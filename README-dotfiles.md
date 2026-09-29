@@ -36,7 +36,7 @@ dota ~/.config/foo && dotc "track foo" && dotp
 ## New machine
 
 ```sh
-git clone --bare git@github.com:abdurrahimagca/dotfiles.git ~/.dotfiles
+git clone --bare git@github.com:abdurrahimagca/dot-files.git ~/.dotfiles
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 dot config status.showUntrackedFiles no
 dot config core.excludesFile "$HOME/.dotfiles-ignore"
