@@ -39,7 +39,7 @@ node_modules/
 *.pre-nix-*
 .config/home-manager/result
 
-# Home Manager outputs; editable sources live in .config/home-manager/.
+# Installed links/generated configs; edit .config/dotfiles instead.
 /.zshrc
 /.zshenv
 /.zprofile
@@ -54,3 +54,8 @@ node_modules/
 # herdr: runtime state, not config (6MB of logs/sockets)
 .config/herdr/*
 !.config/herdr/config.toml
+
+# Local rollback archives and migration metadata
+.dotfiles-backups/
+.config/dotfiles/migration-backup.txt
+__pycache__/

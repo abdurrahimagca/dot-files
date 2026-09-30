@@ -1,0 +1,20 @@
+export EDITOR=nvim
+export NVM_DIR="$HOME/.nvm"
+[[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+typeset -U path
+# Keep Nix available for project shells, without selecting its home profile.
+# Inside a Nix development shell, preserve the project's chosen tools.
+if [[ -z ${IN_NIX_SHELL:-} && -z ${DEVENV_ROOT:-} ]]; then
+  path=( ${path:#*/.nix-profile/bin} )
+  path=( ${path:#/etc/profiles/per-user/*/bin} )
+fi
+path+=(/nix/var/nix/profiles/default/bin)
+if [[ $OSTYPE == darwin* ]]; then
+  source "$HOME/.config/dotfiles/macos/env.zsh"
+  if [[ -z ${IN_NIX_SHELL:-} && -z ${DEVENV_ROOT:-} ]]; then
+    path=("$HOME/.local/bin" /opt/homebrew/bin /opt/homebrew/sbin "$HOME/.cargo/bin" "$HOME/go/bin" $path)
+  fi
+else
+  path+=("$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/go/bin")
+fi
+export PATH

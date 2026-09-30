@@ -33,8 +33,3 @@ alias cr=tuicr
 if command -v wt >/dev/null 2>&1; then
   eval "$(command wt config shell init zsh)"
 fi
-
-# These first-slice tools always default to Nix after other integrations.
-typeset -U path
-path=("${APO_NIX_PROFILE:-$HOME/.nix-profile}/bin" "$HOME/.local/bin" $path)
-export PATH

@@ -2,36 +2,42 @@
 
 Bare git repo at `~/.dotfiles`, work-tree is `$HOME`.
 
-The Nix terminal setup lives in `~/.config/home-manager/`. Its `flake.lock` pins
-package versions. Edit shell settings there, then run
-`~/.config/home-manager/scripts/switch.sh`. Do not edit or commit the generated
-`~/.zshrc`, `~/.zshenv`, or `~/.zprofile` directly.
+Plain configs live in `~/.config/dotfiles/`:
 
-Git, Neovim, and Helix configs remain editable at their usual paths;
-they link to sources under `~/.config/home-manager/config/`. Stage those source
-files. Ghostty loads editable preferences from
-`~/.config/home-manager/config/ghostty.conf` and `ghostty-macos.conf`.
-Edit Zellij's source at `~/.config/home-manager/config/zellij.kdl` and
-apply again. Other tracked configs stay at their original locations.
+- `common/`: zsh, Git, Neovim, Helix, Ghostty and Zellij preferences.
+- `macos/`: Homebrew package snapshot, macOS paths and Ghostty settings.
+- `debian/`: apt baseline and bootstrap instructions for Debian 13+.
+- `install.py`: links shared configs and writes the small platform-specific configs.
+
+Home Manager is retired. No Nix evaluation or build is needed to edit your
+shell or editor settings. Existing unrelated configs stay at their normal paths.
+
+## Apply configs
+
+```sh
+python3 ~/.config/dotfiles/install.py
+```
+
+This backs up replaced files under `~/.dotfiles-backups/native-<timestamp>/`.
+Shell/editor configs are ordinary editable symlinks to `common/`.
+After editing Ghostty or Zellij source settings, rerun the installer.
+Open a fresh terminal to load shell changes. Ghostty launches `/bin/zsh -l`.
+The Mac keeps its existing Zellij TLS config; other machines default to sharing off.
 
 ## Daily use
 
 ```sh
-dots                      # status (only tracked files, never all of $HOME)
-dota ~/.config/home-manager # stage Nix config and editable sources
-dotc "add fzf keybinds"   # commit
-dotp                      # push
-dotl                      # last 20 commits
+dots                              # tracked-file status
+dota ~/.config/dotfiles README-dotfiles.md .dotfiles-ignore
+dotc "update native dotfiles"
+dotp
+dotl
 ```
 
-`dot` is raw git with the right flags, so anything works: `dot diff`,
-`dot restore`, `dot log -p ~/.zshrc`.
-
-## Adding a new config
-
-```sh
-dota ~/.config/foo && dotc "track foo" && dotp
-```
+`dot` is Git with the bare repo and home work-tree flags. Untracked files are
+hidden, so explicitly stage new config sources when adding them.
+For the initial migration, also stage removed Nix files with
+`dot add -u -- .config/home-manager`.
 
 ## New machine
 
@@ -40,12 +46,45 @@ git clone --bare git@github.com:abdurrahimagca/dot-files.git ~/.dotfiles
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 dot config status.showUntrackedFiles no
 dot config core.excludesFile "$HOME/.dotfiles-ignore"
-dot checkout main          # will refuse if it would clobber existing files
-# After installing Nix, on the configured Apple Silicon Mac profile:
-~/.config/home-manager/scripts/switch.sh
+dot checkout main
 ```
 
-If checkout complains about existing files, move them aside and retry.
+If checkout would clobber files, move those files aside and retry.
+
+macOS: install Homebrew, review `~/.config/dotfiles/macos/Brewfile`, then:
+
+```sh
+brew bundle --file="$HOME/.config/dotfiles/macos/Brewfile"
+python3 ~/.config/dotfiles/install.py
+```
+
+The Brewfile records this Mac's installed, explicitly requested packages;
+local binaries such as uv and Herdr, nvm-installed runtimes, SDKs, and manually
+installed apps remain separate. It is not a complete machine image.
+
+Debian: follow `~/.config/dotfiles/debian/README.md`, then run its bootstrap.
+The Debian setup has not been run on a Debian host yet.
+
+## Optional project Nix
+
+Nix remains installed, but its Home Manager package profile is excluded from
+normal shell PATH. Homebrew/local tools are the Mac defaults; nvm selects
+Node outside project Nix shells. `nix develop` can still select tools inside a
+project. No dotfiles flake or Home Manager activation is required.
+
+For services plus app processes, consider a project-local devenv configuration:
+https://devenv.sh/processes/ . `devenv up` supervises local processes and services.
+This can replace development Compose services that run natively on your OS.
+It does not provide container isolation or make Linux-only images run on macOS.
+Keep Compose where the image or Linux environment itself is needed.
+
+## Rollback archive
+
+The retired Home Manager sources and pre-migration documentation are saved in
+`~/.dotfiles-backups/pre-native-<timestamp>/`; generated files and symlinks are
+in `~/.dotfiles-backups/native-<timestamp>/`. The old Nix configuration also
+remains in Git history. Nix profiles/store and the system daemon were left intact.
+No packages were uninstalled. These backups are local and ignored by Git.
 
 ## Secrets
 
