@@ -53,7 +53,7 @@ copy_mode = "prefix+["
 
 
 [theme]
-name = "catppuccin"
+name = "solarized"
 auto_switch = false
 
 [ui.sound]
@@ -63,6 +63,7 @@ enabled = true
 agent_panel_sort = "spaces"
 
 show_agent_labels_on_pane_borders = false
+status_indicators = "symbols"
 [experimental]
 pane_history = true
 kitty_graphics = true
