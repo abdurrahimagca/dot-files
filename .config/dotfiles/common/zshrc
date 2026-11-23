@@ -33,3 +33,24 @@ else
   command -v bat >/dev/null || alias bat=batcat
 fi
 source "$HOME/.config/dotfiles/common/interactive.zsh"
+
+# bun completions
+[ -s "/Volumes/ssd/bun/_bun" ] && source "/Volumes/ssd/bun/_bun"
+
+# Claude Code: kkcc = KitapKocum team account (shares config/memory with ~/.claude)
+alias kkcc='CLAUDE_CONFIG_DIR=$HOME/.claude-kk claude'
+# Claude Code: dacc = second company account (shares config/memory with ~/.claude)
+alias dacc='CLAUDE_CONFIG_DIR=$HOME/.claude-dacc claude'
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
+# herdr-automatic-rename: live tab naming hook
+for _f in $HOME/.config/herdr/plugins/github-installations/herdr-automatic-rename-*/*/checkout/shell/hook.zsh(N) \
+          $HOME/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.zsh(N); do
+  source $_f; break
+done
+
+source /Users/apo/.daytona.completion_script.zsh
+
+# sentry
+fpath=("/Users/apo/.local/share/zsh/site-functions" $fpath); if [[ -o interactive ]]; then if ! (( $+functions[compdef] )); then autoload -Uz compinit; compinit; fi; autoload -Uz _sentry; compdef _sentry sentry; fi

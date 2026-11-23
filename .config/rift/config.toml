@@ -10,14 +10,14 @@
 "Alt + Equal" = { resize_window_grow = "horizontal" }
 "Alt + Minus" = { resize_window_shrink = "horizontal" }
 "Alt + Z" = "toggle_space_activated"
-"Alt + H" = { move_focus = "left" }
-"Alt + J" = { move_focus = "down" }
-"Alt + K" = { move_focus = "up" }
-"Alt + L" = { move_focus = "right" }
-"Alt + Shift + H" = { move_node = "left" }
-"Alt + Shift + J" = { move_node = "down" }
-"Alt + Shift + K" = { move_node = "up" }
-"Alt + Shift + L" = { move_node = "right" }
+"Alt + A" = { move_focus = "left" }
+"Alt + S" = { move_focus = "down" }
+"Alt + W" = { move_focus = "up" }
+"Alt + D" = { move_focus = "right" }
+"Alt + Shift + A" = { move_node = "left" }
+"Alt + Shift + S" = { move_node = "down" }
+"Alt + Shift + W" = { move_node = "up" }
+"Alt + Shift + D" = { move_node = "right" }
 "Alt + Shift + Space" = "toggle_window_floating"
 
 
