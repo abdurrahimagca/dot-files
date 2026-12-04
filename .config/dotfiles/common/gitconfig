@@ -346,3 +346,8 @@
 	directory = /Volumes/ssd/actions-runner2/_work/kitapkocum-backend/kitapkocum-backend
 	directory = /Volumes/ssd/actions-runner/_work/kitapkocum-backend/kitapkocum-backend
 	directory = /Volumes/ssd/actions-runner/_work/kitapkocum-backend/kitapkocum-backend
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

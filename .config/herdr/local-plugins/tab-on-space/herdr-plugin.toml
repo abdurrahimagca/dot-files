@@ -1,0 +1,29 @@
+id = "local.tab-on-space"
+name = "Tab on space"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Show each space's active tab name under it in the sidebar"
+platforms = ["linux", "macos"]
+
+[[startup]]
+command = ["sh", "sync.sh"]
+
+[[events]]
+on = "tab.focused"
+command = ["sh", "sync.sh"]
+
+[[events]]
+on = "tab.renamed"
+command = ["sh", "sync.sh"]
+
+[[events]]
+on = "tab.created"
+command = ["sh", "sync.sh"]
+
+[[events]]
+on = "tab.closed"
+command = ["sh", "sync.sh"]
+
+[[events]]
+on = "workspace.created"
+command = ["sh", "sync.sh"]

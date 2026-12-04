@@ -6,7 +6,8 @@ export HOMEBREW_NO_ENV_HINTS=1
 path+=(/opt/homebrew/bin /opt/homebrew/sbin
   /opt/homebrew/opt/postgresql@17/bin
   "$HOME/.orbstack/bin" "$HOME/.lmstudio/bin"
-  "$HOME/.yuzudraw/bin" /Applications/Obsidian.app/Contents/MacOS)
+  "$HOME/.yuzudraw/bin" /Applications/Obsidian.app/Contents/MacOS
+  /Applications/Ghostty.app/Contents/MacOS)
 
 if [[ -d /Volumes/ssd ]]; then
   export ANDROID_HOME=/Volumes/ssd/andorid

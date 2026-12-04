@@ -1,10 +1,23 @@
 [keys]
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + 2" = { switch_to_workspace = 1 }
+"Alt + 3" = { switch_to_workspace = 2 }
+"Alt + 4" = { switch_to_workspace = 3 }
+"Alt + Shift + 1" = { move_window_to_workspace = 0 }
+"Alt + Shift + 2" = { move_window_to_workspace = 1 }
+"Alt + Shift + 3" = { move_window_to_workspace = 2 }
+"Alt + Shift + 4" = { move_window_to_workspace = 3 }
+
+# Set the active workspace's layout.
+"Alt + Ctrl + 1" = { set_workspace_layout = { mode = "traditional" } }
+"Alt + Ctrl + 2" = { set_workspace_layout = { mode = "bsp" } }
+"Alt + Ctrl + 3" = { set_workspace_layout = { mode = "master_stack" } }
+"Alt + Ctrl + 4" = { set_workspace_layout = { mode = "scrolling" } }
+"Alt + Ctrl + 5" = { set_workspace_layout = { mode = "stack" } }
+
 "Alt + Ctrl + M" = "show_mission_control_current"
 "Alt + Ctrl + Shift + M" = "show_mission_control_all"
 "Alt + Ctrl + Space" = "toggle_focus_floating"
-# App shortcuts: open or focus without assigning separate workspaces.
-"Alt + 1" = { exec = ["/usr/bin/open", "-b", "com.mitchellh.ghostty"] }
-"Alt + 2" = { exec = ["/usr/bin/open", "-b", "com.vivaldi.Vivaldi"] }
 "Alt + F" = "toggle_fullscreen"
 "Alt + Shift + F" = "toggle_fullscreen_within_gaps"
 "Alt + Equal" = { resize_window_grow = "horizontal" }
@@ -27,7 +40,7 @@ focus_follows_mouse = false
 mouse_follows_focus = false
 mouse_hides_on_focus = false
 animate = true
-animation_duration = 0.18
+animation_duration = 0.1
 animation_fps = 100.0
 animation_easing = "ease_out_cubic"
 hot_reload = true
@@ -61,3 +74,8 @@ display_style = "layout"
 enabled = true
 fade_enabled = true
 fade_duration_ms = 180.0
+
+[virtual_workspaces]
+default_workspace_count = 4
+workspace_names = []
+app_rules = []

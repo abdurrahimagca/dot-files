@@ -54,6 +54,7 @@ node_modules/
 # herdr: runtime state, not config (6MB of logs/sockets)
 .config/herdr/*
 !.config/herdr/config.toml
+!.config/herdr/local-plugins/
 
 # Local rollback archives and migration metadata
 .dotfiles-backups/

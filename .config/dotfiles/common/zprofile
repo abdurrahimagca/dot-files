@@ -3,3 +3,5 @@ if [[ $OSTYPE == darwin* ]]; then
 fi
 # Reapply after macOS path_helper and system Nix initialization.
 source "$HOME/.config/dotfiles/common/zshenv"
+
+export PATH="/Users/apo/.local/bin:$PATH"

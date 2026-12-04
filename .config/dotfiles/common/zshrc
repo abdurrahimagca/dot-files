@@ -37,10 +37,18 @@ source "$HOME/.config/dotfiles/common/interactive.zsh"
 # bun completions
 [ -s "/Volumes/ssd/bun/_bun" ] && source "/Volumes/ssd/bun/_bun"
 
+# Claude Code: start every interactive session in a new worktree when inside a git repo.
+_cc_wt() {
+  case "${1-}" in mcp|plugin|plugins|config|doctor|update|install|agents|auth|login|logout|setup-token|remote-control) return ;; esac
+  local a; for a in "$@"; do case "$a" in -w|--worktree|--worktree=*|-c|--continue|-r|--resume|--resume=*|-p|--print|--from-pr|--from-pr=*|-h|--help|-v|--version) return ;; esac; done
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return
+  [ "$(git rev-parse --git-dir)" = "$(git rev-parse --git-common-dir)" ] || return
+  print -- --worktree
+}
 # Claude Code: kkcc = KitapKocum team account (shares config/memory with ~/.claude)
-alias kkcc='CLAUDE_CONFIG_DIR=$HOME/.claude-kk claude'
-# Claude Code: dacc = second company account (shares config/memory with ~/.claude)
-alias dacc='CLAUDE_CONFIG_DIR=$HOME/.claude-dacc claude'
+unalias kkcc 2>/dev/null; kkcc() { print -P '%F{34}%B▶ KitapKocum%b%f'; CLAUDE_CONFIG_DIR=$HOME/.claude-kk claude $(_cc_wt "$@") "$@"; }
+# Claude Code: dacc = Destekal account (shares config/memory with ~/.claude)
+unalias dacc 2>/dev/null; dacc() { print -P '%F{39}%B▶ Destekal%b%f'; CLAUDE_CONFIG_DIR=$HOME/.claude-dacc claude $(_cc_wt "$@") "$@"; }
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
@@ -54,3 +62,9 @@ source /Users/apo/.daytona.completion_script.zsh
 
 # sentry
 fpath=("/Users/apo/.local/share/zsh/site-functions" $fpath); if [[ -o interactive ]]; then if ! (( $+functions[compdef] )); then autoload -Uz compinit; compinit; fi; autoload -Uz _sentry; compdef _sentry sentry; fi
+
+export PATH="/Users/apo/.local/bin:$PATH"
+# Claude Desktop: separate instances per account (default Claude.app = personal)
+alias kkdesk='open -n -a Claude --args --user-data-dir="$HOME/Library/Application Support/Claude"'
+alias daccdesk='open -n -a Claude --args --user-data-dir="$HOME/Library/Application Support/Claude-dacc"'
+alias persdesk='open -n -a Claude --args --user-data-dir="$HOME/Library/Application Support/Claude-personal"'
