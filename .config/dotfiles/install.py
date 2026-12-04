@@ -57,5 +57,16 @@ write('.config/zellij/config.kdl', zellij)
 nix_config = home / '.config/nix/nix.conf'
 if nix_config.is_symlink() and str(nix_config.resolve()).startswith('/nix/store/'):
     write('.config/nix/nix.conf', nix_config.read_text())
+# Herdr local plugins live in the repo but must be linked once per machine.
+herdr = shutil.which('herdr')
+plugins = home / '.config/herdr/local-plugins'
+if herdr and plugins.is_dir():
+    import json, subprocess
+    listed = subprocess.run([herdr, 'plugin', 'list'], capture_output=True, text=True).stdout
+    for plugin in sorted(p for p in plugins.iterdir() if (p / 'herdr-plugin.toml').exists()):
+        if str(plugin) in listed:
+            continue
+        r = subprocess.run([herdr, 'plugin', 'link', str(plugin)], capture_output=True, text=True)
+        print('Linked herdr plugin', plugin.name if r.returncode == 0 else f'{plugin.name} FAILED: {r.stderr.strip() or r.stdout.strip()}')
 if backup.exists():
     print('Previous files saved to', backup)
