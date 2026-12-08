@@ -1,0 +1,26 @@
+# Keep Debian's default bindings and session setup.
+include /etc/sway/config
+
+unbindsym $mod+Return
+bindsym $mod+Return exec ghostty
+
+bindsym $mod+m workspace M
+bindsym $mod+Shift+m move container to workspace M
+
+# Match native Wayland app IDs and XWayland window classes.
+assign [app_id="(?i)^(net[.]imput[.])?helium$"] workspace number 1
+assign [class="(?i)^(net[.]imput[.])?helium$"] workspace number 1
+assign [app_id="^com[.]mitchellh[.]ghostty$"] workspace number 2
+assign [class="(?i)^com[.]mitchellh[.]ghostty$"] workspace number 2
+
+assign [app_id="(?i)(^|[.])whatsapp(-?desktop|-?linux)?$"] workspace number 3
+assign [class="(?i)(^|[.])whatsapp(-?desktop|-?linux)?$"] workspace number 3
+assign [app_id="(?i)^(grok-bot|com[.]anysphere[.]sand)$"] workspace number 3
+assign [class="(?i)^(grok-bot|com[.]anysphere[.]sand)$"] workspace number 3
+assign [app_id="(?i)^(claude|com[.]anthropic[.]claude)$"] workspace number 3
+assign [class="(?i)^(claude|com[.]anthropic[.]claude)$"] workspace number 3
+assign [app_id="(?i)^(chatgpt|codex|openai-codex-electron|com[.]openai[.](chat|codex))$"] workspace number 3
+assign [class="(?i)^(chatgpt|codex|openai-codex-electron|com[.]openai[.](chat|codex))$"] workspace number 3
+
+assign [app_id="(?i)^(spotify|com[.]spotify[.]client)$"] workspace M
+assign [class="(?i)^(spotify|com[.]spotify[.]client)$"] workspace M
